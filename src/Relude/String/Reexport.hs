@@ -70,11 +70,16 @@ import qualified Data.Text as Text
 -- $setup
 -- >>> import Relude
 
+-- Keep the equality in a superclass so GHC 9.14 reports the custom error
+-- from CheckText before the equality mismatch.
+class (t ~ Text) => OnlyText t
+instance OnlyText Text
+
 -- | For tracking usage of Text instead of String
 type IsText
     (t :: Type)      -- Textual type, e.g. Text, String
     (fun :: Symbol)  -- Function name
-    = (t ~ Text, CheckText t fun)
+    = (OnlyText t, CheckText t fun)
 
 type family CheckText (t :: Type) (fun :: Symbol) :: Constraint where
     CheckText Text _ = ()
@@ -106,6 +111,19 @@ but it was given a more complex type to provide friendlier compile time errors.
 ["one line"]
 >>> lines "line 1\nline 2"
 ["line 1","line 2"]
+>>> lines ("string line" :: String)
+...
+... 'lines' works with 'Text', not 'String'.
+      Possible fixes:
+          1. Make sure OverloadedStrings extension is enabled.
+          2. Apply 'toText' to a single value.
+          3. Apply 'map toText' to the list value.
+...
+>>> lines True
+...
+... 'lines' works with 'Text'
+      But given: 'Bool'
+...
 -}
 lines :: IsText t "lines" => t -> [t]
 lines = Text.lines
@@ -127,6 +145,19 @@ but it was given a more complex type to provide friendlier compile time errors.
 "line 1\n"
 >>> unlines ["first line", "second line"]
 "first line\nsecond line\n"
+>>> unlines (["line 1", "line 2"] :: [String])
+...
+... 'unlines' works with 'Text', not 'String'.
+      Possible fixes:
+          1. Make sure OverloadedStrings extension is enabled.
+          2. Apply 'toText' to a single value.
+          3. Apply 'map toText' to the list value.
+...
+>>> unlines [True, False]
+...
+... 'unlines' works with 'Text'
+      But given: 'Bool'
+...
 -}
 unlines :: IsText t "unlines" => [t] -> t
 unlines = Text.unlines
@@ -148,6 +179,19 @@ but it was given a more complex type to provide friendlier compile time errors.
 ["one","line"]
 >>> words "   >_<   "
 [">_<"]
+>>> words ("string words" :: String)
+...
+... 'words' works with 'Text', not 'String'.
+      Possible fixes:
+          1. Make sure OverloadedStrings extension is enabled.
+          2. Apply 'toText' to a single value.
+          3. Apply 'map toText' to the list value.
+...
+>>> words True
+...
+... 'words' works with 'Text'
+      But given: 'Bool'
+...
 -}
 words :: IsText t "words" => t -> [t]
 words = Text.words
@@ -169,6 +213,19 @@ but it was given a more complex type to provide friendlier compile time errors.
 "singleWord"
 >>> unwords ["word", "another"]
 "word another"
+>>> unwords (["word", "another"] :: [String])
+...
+... 'unwords' works with 'Text', not 'String'.
+      Possible fixes:
+          1. Make sure OverloadedStrings extension is enabled.
+          2. Apply 'toText' to a single value.
+          3. Apply 'map toText' to the list value.
+...
+>>> unwords [True, False]
+...
+... 'unwords' works with 'Text'
+      But given: 'Bool'
+...
 -}
 unwords :: IsText t "unwords" => [t] -> t
 unwords = Text.unwords
