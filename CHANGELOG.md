@@ -9,6 +9,9 @@ The changelog is available [on GitHub][2].
   Remove `ghc-prim` dependency.
 - [#488](https://github.com/kowainik/relude/pull/488):
   Add missing fixity declarations for `elem` and `notElem`.
+- [#494](https://github.com/kowainik/relude/issues/494):
+  Restore custom type errors on GHC 9.14 for `head`, `tail`, `init`, `last`,
+  `error`, `lines`, `unlines`, `words` and `unwords`.
 
 ## 1.2.2.2 – Aug 5, 2025
 
