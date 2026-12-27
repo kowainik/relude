@@ -31,6 +31,12 @@ jobs:
           - '9.12.1'
           - '9.14.1'
         exclude:
+          # These Linux builds select ld.gold, which Ubuntu 24.04 provides.
+          - os: ubuntu-latest
+            ghc: '9.4.7'
+          - os: ubuntu-latest
+            ghc: '9.2.8'
+
           - os: macOS-latest
             ghc: 9.8.2
           - os: macOS-latest
@@ -64,6 +70,12 @@ jobs:
             ghc: 8.8.4
           - os: windows-latest
             ghc: 8.6.5
+
+        include:
+          - os: ubuntu-24.04
+            ghc: '9.4.7'
+          - os: ubuntu-24.04
+            ghc: '9.2.8'
 
     steps:
       - uses: actions/checkout@v6
@@ -73,7 +85,6 @@ jobs:
         name: Setup Haskell
         with:
           ghc-version: ${{ matrix.ghc }}
-          cabal-version: ${{ matrix.cabal }}
 
       - name: Configure
         run: |
@@ -107,7 +118,7 @@ jobs:
 
   stack:
     name: stack / ghc ${{ matrix.ghc }}
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     strategy:
       matrix:
         stack: ['2.9']
